@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://your-bucket.s3.region.amazonaws.com/azkar/track1.mp3",
+    "title": "ذكر ١"
+  },
+  {
+    "url": "https://your-bucket.s3.region.amazonaws.com/azkar/track2.mp3",
+    "title": "ذكر ٢"
+  },
+  {
+    "url": "https://your-bucket.s3.region.amazonaws.com/azkar/track3.mp3",
+    "title": "ذكر ٣"
+  }
+]

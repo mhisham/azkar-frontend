@@ -1,0 +1,285 @@
+/* ===== Azkar — Mobile-first, Islamic style ===== */
+
+:root {
+  --bg: #f5f0e6;
+  --card-bg: #fff;
+  --green-dark: #0d3324;
+  --green-mid: #1a5c3e;
+  --green-light: #2d7a52;
+  --gold: #c9a227;
+  --gold-light: #e5c84a;
+  --text: #1a1a1a;
+  --text-muted: #555;
+  --border: rgba(13, 51, 36, 0.12);
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(13, 51, 36, 0.08);
+  --font-arabic: "Amiri", serif;
+  --font-ui: "Readex Pro", system-ui, sans-serif;
+  --touch-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  font-size: clamp(0.9375rem, 2.5vw, 1rem);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+
+/* ----- Header & verse ----- */
+.header {
+  text-align: center;
+  margin-bottom: clamp(1.25rem, 4vw, 2rem);
+  padding: clamp(0.75rem, 3vw, 1rem) 0;
+}
+
+.verse-arabic {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--green-dark);
+  margin: 0;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+/* ----- Main ----- */
+.main {
+  flex: 1;
+  max-width: 28rem;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* ----- Player card ----- */
+.player-section {
+  margin-bottom: clamp(1.25rem, 4vw, 1.75rem);
+}
+
+.player-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 4vw, 1.25rem);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.track-title {
+  font-size: clamp(0.9375rem, 2.5vw, 1rem);
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0 0 1rem;
+  min-height: 1.5em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--green-dark);
+  padding: 0.5rem;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus {
+  outline: 2px solid var(--green-mid);
+  outline-offset: 2px;
+}
+
+.btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.btn:hover {
+  background: rgba(26, 92, 62, 0.08);
+}
+
+.btn-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.btn-play {
+  background: var(--green-mid);
+  color: var(--card-bg);
+  font-size: 1.25rem;
+  min-width: 3rem;
+  min-height: 3rem;
+}
+
+.btn-play:hover {
+  background: var(--green-light);
+}
+
+.btn-play.playing {
+  background: var(--gold);
+  color: var(--green-dark);
+}
+
+.btn-play.playing:hover {
+  background: var(--gold-light);
+}
+
+.progress-wrap {
+  width: 100%;
+  cursor: pointer;
+}
+
+.progress-wrap:focus {
+  outline: 2px solid var(--green-mid);
+  outline-offset: 2px;
+}
+
+.progress-wrap:focus:not(:focus-visible) {
+  outline: none;
+}
+
+progress {
+  width: 100%;
+  height: 6px;
+  border: none;
+  border-radius: 3px;
+  background: var(--border);
+  accent-color: var(--green-mid);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+progress::-webkit-progress-value {
+  background: var(--green-mid);
+  border-radius: 3px;
+}
+
+/* ----- Playlist ----- */
+.playlist-section {
+  flex: 1;
+}
+
+.playlist-loading,
+.playlist-error {
+  text-align: center;
+  padding: 1rem;
+  color: var(--text-muted);
+}
+
+.playlist-error {
+  color: #b91c1c;
+  background: rgba(185, 28, 28, 0.08);
+  border-radius: var(--radius);
+}
+
+.playlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.playlist li {
+  margin: 0;
+  padding: 0;
+}
+
+.playlist-item {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0.875rem 1rem;
+  text-align: right;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+
+.playlist-item:focus {
+  outline: 2px solid var(--green-mid);
+  outline-offset: 2px;
+}
+
+.playlist-item:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.playlist-item:hover {
+  background: rgba(26, 92, 62, 0.06);
+  border-color: rgba(26, 92, 62, 0.2);
+}
+
+.playlist-item.current {
+  background: rgba(26, 92, 62, 0.1);
+  border-color: var(--green-mid);
+  color: var(--green-dark);
+  font-weight: 500;
+}
+
+/* ----- Responsive: tablet and up ----- */
+@media (min-width: 768px) {
+  .page {
+    padding: 2rem;
+  }
+
+  .verse-arabic {
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  }
+
+  .main {
+    max-width: 32rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .player-card {
+    padding: 1.5rem;
+  }
+
+  .controls {
+    gap: 1rem;
+  }
+}

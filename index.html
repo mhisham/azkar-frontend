@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>أذكار — Azkar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1 class="verse-arabic" lang="ar" dir="rtl">وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُمْ مَغْفِرَةً وَأَجْرًا عَظِيمًا</h1>
+    </header>
+
+    <main class="main">
+      <section class="player-section" aria-label="مشغل الأذكار">
+        <div class="player-card">
+          <p class="track-title" id="trackTitle" aria-live="polite">—</p>
+          <div class="controls">
+            <button type="button" class="btn btn-icon" id="btnPrev" aria-label="السابق">‹</button>
+            <button type="button" class="btn btn-icon btn-play" id="btnPlay" aria-label="تشغيل / إيقاف">▶</button>
+            <button type="button" class="btn btn-icon" id="btnNext" aria-label="التالي">›</button>
+          </div>
+          <div class="progress-wrap" id="progressWrap" aria-hidden="true" role="button" tabindex="0" aria-label="انتقل إلى موضع في المقطع">
+            <progress id="progress" value="0" max="100">0%</progress>
+          </div>
+        </div>
+      </section>
+
+      <section class="playlist-section" aria-label="قائمة الأذكار">
+        <div id="playlistLoading" class="playlist-loading" hidden>جاري تحميل القائمة...</div>
+        <div id="playlistError" class="playlist-error" hidden role="alert"></div>
+        <ul class="playlist" id="playlist" role="list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="player.js"></script>
+</body>
+</html>
