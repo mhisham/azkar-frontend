@@ -13,7 +13,13 @@
   //       return res.json();
   //     })
   //     .then(function (data) {
-  //       return Array.isArray(data) ? data : (data.tracks || data.items || []);
+  //       if (Array.isArray(data)) {
+  //         return { tracks: data, thikrToday: null };
+  //       }
+  //       return {
+  //         tracks: data.tracks || data.items || [],
+  //         thikrToday: data.thikrToday || null
+  //       };
   //     });
   // }
 
@@ -24,7 +30,13 @@
         return res.json();
       })
       .then(function (data) {
-        return Array.isArray(data) ? data : (data.tracks || data.items || []);
+        if (Array.isArray(data)) {
+          return { tracks: data, thikrToday: null };
+        }
+        return {
+          tracks: data.tracks || data.items || [],
+          thikrToday: data.thikrToday || null
+        };
       });
   }
 
@@ -172,9 +184,13 @@
 
     loadPlaylist()
       .then(function (data) {
-        playlist = data.filter(function (item) {
+        playlist = (data.tracks || data).filter(function (item) {
           return item && item.url;
         });
+        var thikrTodayEl = document.getElementById('thikrToday');
+        if (thikrTodayEl && data.thikrToday) {
+          thikrTodayEl.textContent = data.thikrToday;
+        }
         showLoading(false);
         if (playlist.length === 0) {
           showError('لا توجد عناصر في القائمة');

@@ -1,14 +1,17 @@
-[
-  {
-    "url": "https://your-bucket.s3.region.amazonaws.com/azkar/track1.mp3",
-    "title": "ذكر ١"
-  },
-  {
-    "url": "https://your-bucket.s3.region.amazonaws.com/azkar/track2.mp3",
-    "title": "ذكر ٢"
-  },
-  {
-    "url": "https://your-bucket.s3.region.amazonaws.com/azkar/track3.mp3",
-    "title": "ذكر ٣"
-  }
-]
+{
+  "thikrToday": "اللَّهُمَّ إنِّي أسألُك فِعلَ الخيراتِ وتركَ المنكراتِ وحبَّ المساكينِ وأن تغفرَ لي وترحَمَني وإذا أردتَ فتنةً في قومٍ فتوفَّني غيرَ مفتونٍ وأسألُك حبَّكَ وحبَّ من يحبُّكَ وحبَّ عملٍ يقرِّبُني إلى حُبِّكَ.\nرفيقك اليوم....\nالحمد لله رب العالمين العزيز الغفار\nالْمَجِيد",
+"tracks": [
+    {
+      "url": "https://azkar-cdn.zeehop.com/audio/sabah.mp3",
+      "title": "اذكار الصباح"
+    },
+    {
+      "url": "https://azkar-cdn.zeehop.com/audio/masaa.mp3",
+      "title": "اذكار المساء"
+    },
+    {
+      "url": "https://azkar-cdn.zeehop.com/audio/002.mp3",
+      "title": "سورة البقرة"
+    }
+  ]
+}

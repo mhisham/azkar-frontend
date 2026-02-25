@@ -72,6 +72,41 @@ body {
   width: 100%;
 }
 
+/* ----- Thikr of the day ----- */
+.thikr-today-section {
+  margin-bottom: clamp(1.25rem, 4vw, 1.75rem);
+}
+
+.thikr-today-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 4vw, 1.25rem);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--gold);
+}
+
+.thikr-today-label {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  margin: 0 0 0.625rem;
+}
+
+.thikr-today-text {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.125rem, 3.5vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--green-dark);
+  margin: 0;
+  text-align: center;
+  white-space: pre-line;
+}
+
 /* ----- Player card ----- */
 .player-section {
   margin-bottom: clamp(1.25rem, 4vw, 1.75rem);
@@ -160,6 +195,7 @@ body {
 .progress-wrap {
   width: 100%;
   cursor: pointer;
+  direction: ltr;
 }
 
 .progress-wrap:focus {
@@ -257,6 +293,34 @@ progress::-webkit-progress-value {
   border-color: var(--green-mid);
   color: var(--green-dark);
   font-weight: 500;
+}
+
+/* ----- Footer ----- */
+.footer {
+  text-align: center;
+  padding-top: clamp(1.25rem, 4vw, 1.75rem);
+  margin-top: auto;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.footer-link {
+  color: var(--green-mid);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+.footer-link:focus {
+  outline: 2px solid var(--green-mid);
+  outline-offset: 2px;
 }
 
 /* ----- Responsive: tablet and up ----- */
